@@ -1,9 +1,9 @@
 require("dotenv").config()
 const cors = require("cors")
-const path = require("path")
 
 const express = require("express")
 const app = express()
+app.set("trust proxy", 1)
 
 const connectDB = require("./config/db.js")
 const authRoutes = require("./routes/authRoutes.js")
@@ -25,16 +25,21 @@ app.use(
 
 app.use(express.json());
 
-connectDB();
+app.use("/api/v1", async (req, res, next) => {
+    try {
+        await connectDB()
+        next()
+    } catch (error) {
+        console.error("Database connection failed:", error)
+        res.status(503).json({ message: "Database unavailable" })
+    }
+})
 
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/income", incomeRoutes);
 app.use("/api/v1/expense", expenseRoutes);
 app.use("/api/v1/quickies", quickieRoutes);
 app.use("/api/v1/dashboard", dashboardRoutes);
-
-// Serve uploads folder
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 app.get('/api/v1/health', (req, res) => {
     res.status(200).json({ status: 'ok' });
@@ -44,7 +49,11 @@ app.get('/', (req, res) => {
     res.send('Hello, World!');
 });
 
-const port = process.env.PORT || 5000;
-app.listen(port, () => {
-    console.log(`server running on port ${port}`)
-})
+if (!process.env.VERCEL) {
+    const port = process.env.PORT || 5000;
+    app.listen(port, () => {
+        console.log(`server running on port ${port}`)
+    })
+}
+
+module.exports = app

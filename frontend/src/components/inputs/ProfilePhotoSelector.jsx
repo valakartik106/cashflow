@@ -38,7 +38,7 @@ const ProfilePhotoSelector = ({ image, setImage }) => {
 
     return (
         <div className='flex justify-center mb-6'>
-            <input className='hidden' type="file" accept='image/' ref={inputRef} onChange={handleImageChanges} />
+            <input className='hidden' type="file" accept='image/png,image/jpeg' ref={inputRef} onChange={handleImageChanges} />
 
             {!image ? (
                 <div className='h-20 w-20 flex items-center justify-center bg-purple-100 rounded-full  cursor-pointer relative' onClick={onChooseFile}>
