@@ -103,7 +103,7 @@ frontend/
 
 1. **Install dependencies:**
    ```sh
-   cd frontend/expense-tracker
+   cd frontend
    npm install
    ```
 
@@ -150,7 +150,7 @@ PORT=8000
 CLIENT_URL=http://localhost:5173
 ```
 
-Frontend `frontend/expense-tracker/.env` example:
+Frontend `frontend/.env` example:
 ```
 VITE_SERVER_URL=http://localhost:8000
 ```

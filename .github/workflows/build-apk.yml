@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-          cache-dependency-path: frontend/expense-tracker/package-lock.json
+          cache-dependency-path: frontend/package-lock.json
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -27,21 +27,21 @@ jobs:
           java-version: "21"
 
       - name: Install frontend dependencies
-        working-directory: frontend/expense-tracker
+        working-directory: frontend
         run: npm ci
 
       - name: Build frontend
-        working-directory: frontend/expense-tracker
+        working-directory: frontend
         run: npm run build
         env:
           VITE_SERVER_URL: ${{ vars.VITE_SERVER_URL }}
 
       - name: Sync Capacitor Android project
-        working-directory: frontend/expense-tracker
+        working-directory: frontend
         run: npx cap sync android
 
       - name: Build debug APK
-        working-directory: frontend/expense-tracker/android
+        working-directory: frontend/android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
@@ -50,4 +50,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: CashFlow-debug-apk
-          path: frontend/expense-tracker/android/app/build/outputs/apk/debug/app-debug.apk
+          path: frontend/android/app/build/outputs/apk/debug/app-debug.apk
