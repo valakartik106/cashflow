@@ -19,6 +19,8 @@ Import this repository as a new Vercel project. Set its **Root Directory** to `b
 
 Deploy and check `https://YOUR-BACKEND-DOMAIN/api/v1/health`. It should return `{"status":"ok"}`. The health route checks the database connection.
 
+The backend's `vercel.json` schedules a weekly request to the health route. That route runs a MongoDB `ping` command, so an otherwise unused Atlas Free cluster receives database activity. The schedule does not keep a Vercel function continuously running; a first request after idle time can still be slower. Check the schedule's run history in Vercel and Atlas's email notices, since a failed scheduled request will not keep a paused cluster available.
+
 [Vercel Express deployment](https://vercel.com/docs/frameworks/backend/express)
 
 ## 3. Deploy the frontend on Vercel

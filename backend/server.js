@@ -41,8 +41,15 @@ app.use("/api/v1/expense", expenseRoutes);
 app.use("/api/v1/quickies", quickieRoutes);
 app.use("/api/v1/dashboard", dashboardRoutes);
 
-app.get('/api/v1/health', (req, res) => {
-    res.status(200).json({ status: 'ok' });
+app.get('/api/v1/health', async (req, res) => {
+    try {
+        const connection = await connectDB();
+        await connection.db.command({ ping: 1 });
+        res.status(200).json({ status: 'ok' });
+    } catch (error) {
+        console.error('Database health check failed:', error);
+        res.status(503).json({ message: 'Database unavailable' });
+    }
 });
 
 app.get('/', (req, res) => {

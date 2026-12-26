@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "atlas-health-check": {
+      "schedule": "0 0 * * 1",
+      "path": "/api/v1/health",
+      "requestMethod": "GET"
+    }
+  }
+}
